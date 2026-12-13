@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Mail } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
@@ -80,26 +79,14 @@ export function OnePager() {
         {/* Hero */}
         <header className="reveal" style={{ animationDelay: "0.02s" }}>
           <div className="flex items-start justify-between gap-4">
-            <div className="flex items-center gap-4">
-              <div className="relative h-14 w-14 overflow-hidden rounded-full border border-border/60">
-                <Image
-                  src="/images/profile-pic.png"
-                  alt="Ola Ogunsanya"
-                  fill
-                  sizes="56px"
-                  className="object-cover"
-                  priority
-                />
-              </div>
-              <div>
-                <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
-                  ola ogunsanya
-                </h1>
-                <p className="text-sm text-muted-foreground sm:text-base">
-                  software engineer{" "}
-                  <span className="text-foreground/70">@ cursor</span> · nyc
-                </p>
-              </div>
+            <div>
+              <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+                ola ogunsanya
+              </h1>
+              <p className="text-sm text-muted-foreground sm:text-base">
+                software engineer{" "}
+                <span className="text-foreground/70">@ cursor</span> · nyc
+              </p>
             </div>
             <ThemeToggle />
           </div>
