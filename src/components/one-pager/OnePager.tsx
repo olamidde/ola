@@ -106,8 +106,6 @@ export function OnePager() {
               Outside of work, I am currently exploring creating my own music.
             </p>
           </div>
-
-          <SocialLinks className="mt-7 flex items-center gap-2" />
         </header>
 
         {/* Experience */}
