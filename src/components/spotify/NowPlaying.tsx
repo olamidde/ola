@@ -1,10 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
-import { Headphones, Music, ExternalLink } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Music } from "lucide-react";
+import { Artwork, MusicNote, MusicSkeleton, SpotifyLink } from "./MusicUi";
 
 interface SpotifyData {
   isPlaying: boolean;
@@ -55,87 +53,48 @@ export function NowPlaying() {
     return () => clearInterval(intervalId);
   }, []);
 
-  if (loading) {
-    return (
-      <div className="flex flex-col items-center space-y-4 p-4">
-        <div className="flex items-center space-x-4">
-          <Skeleton className="h-16 w-16 rounded-md" />
-          <div className="space-y-2">
-            <Skeleton className="h-4 w-[250px]" />
-            <Skeleton className="h-4 w-[200px]" />
-          </div>
-        </div>
-      </div>
-    );
-  }
+  if (loading) return <MusicSkeleton />;
 
   if (error || !data || (!data.title && !data.artist)) {
     return (
-      <div className="flex flex-col items-center justify-center p-4 text-center">
-        <Music className="h-16 w-16 text-muted-foreground mb-4" />
-        <p className="text-lg font-medium">No track data available</p>
-        <p className="text-sm text-muted-foreground">
-          Check back later to see what I&apos;m listening to
-        </p>
-      </div>
+      <MusicNote
+        title="no track data available"
+        detail="check back later to see what i'm listening to"
+      />
     );
   }
 
+  const status = data.isPlaying
+    ? "now playing"
+    : data.recentlyPlayed
+      ? "recently played"
+      : "not playing";
+
   return (
-    <div className="flex flex-col items-center p-4">
-      <div className="flex items-center gap-4 mb-4">
-        {data.albumImageUrl ? (
-          <div className="relative h-16 w-16 rounded-md overflow-hidden">
-            <Image
-              src={data.albumImageUrl}
-              alt={data.album || "Album cover"}
-              fill
-              className="object-cover"
-            />
-          </div>
-        ) : (
-          <div className="h-16 w-16 bg-muted rounded-md flex items-center justify-center">
-            <Music className="h-8 w-8 text-muted-foreground" />
-          </div>
-        )}
-
-        <div className="flex flex-col">
-          <div className="flex items-center gap-2">
-            {data.isPlaying ? (
-              <div className="flex items-center gap-1.5">
-                <span className="h-2 w-2 bg-green-500 rounded-full animate-pulse" />
-                <span className="text-xs font-medium text-green-500">
-                  Now playing
-                </span>
-              </div>
-            ) : (
-              <div className="flex items-center gap-1.5">
-                <Headphones className="h-3 w-3 text-muted-foreground" />
-                <span className="text-xs font-medium text-muted-foreground">
-                  {data.recentlyPlayed ? "Recently played" : "Not playing"}
-                </span>
-              </div>
-            )}
-          </div>
-
-          <h3 className="font-medium mt-1">{data.title}</h3>
-          <p className="text-sm text-muted-foreground">{data.artist}</p>
-        </div>
-      </div>
-
-      {data.songUrl && (
-        <Button variant="outline" size="sm" asChild className="mt-2">
-          <a
-            href={data.songUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1"
-          >
-            Listen on Spotify
-            <ExternalLink className="h-3 w-3 ml-1" />
-          </a>
-        </Button>
-      )}
-    </div>
+    <SpotifyLink
+      href={data.songUrl}
+      label="listen on spotify"
+      className="gap-4 border border-border/60 p-4 hover:border-foreground/25"
+    >
+      <Artwork src={data.albumImageUrl} alt={data.album || "Album cover"} size={64} Fallback={Music} />
+      <span className="min-w-0 flex-1">
+        <span className="flex items-center gap-2 font-mono text-xs text-muted-foreground">
+          {data.isPlaying && (
+            <span className="flex h-3 items-end gap-0.5" aria-hidden>
+              {[0, 0.2, 0.4].map((delay) => (
+                <span
+                  key={delay}
+                  className="eq-bar w-0.5 rounded-full bg-foreground/70"
+                  style={{ animationDelay: `${delay}s` }}
+                />
+              ))}
+            </span>
+          )}
+          {status}
+        </span>
+        <span className="mt-1 block truncate font-medium text-foreground">{data.title}</span>
+        <span className="block truncate text-sm text-muted-foreground">{data.artist}</span>
+      </span>
+    </SpotifyLink>
   );
 }
