@@ -12,7 +12,6 @@ interface SpotifyData {
   artist: string | null;
   album: string | null;
   albumImageUrl: string | null;
-  trackId: string | null;
   songUrl: string | null;
   recentlyPlayed: boolean;
 }
@@ -23,9 +22,10 @@ export function NowPlaying() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    let hasData = false;
+
     const fetchData = async () => {
       try {
-        setLoading(true);
         const res = await fetch("/api/spotify?type=now-playing");
 
         if (!res.ok) {
@@ -33,11 +33,13 @@ export function NowPlaying() {
         }
 
         const spotifyData = await res.json();
+        hasData = true;
         setData(spotifyData);
         setError(null);
       } catch (err) {
         console.error("Error fetching Spotify data:", err);
-        setError("Couldn't load Spotify data");
+        // Keep showing the last track if a background refresh fails.
+        if (!hasData) setError("Couldn't load Spotify data");
       } finally {
         setLoading(false);
       }
@@ -46,7 +48,9 @@ export function NowPlaying() {
     fetchData();
 
     // Refresh data every 30 seconds
-    const intervalId = setInterval(fetchData, 30000);
+    const intervalId = setInterval(() => {
+      if (!document.hidden) fetchData();
+    }, 30000);
 
     return () => clearInterval(intervalId);
   }, []);

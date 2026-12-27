@@ -8,10 +8,9 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 interface ProfileData {
   displayName: string | null;
-  email: string | null;
   imageUrl: string | null;
   profileUrl: string | null;
-  followers: number;
+  followers: number | null;
   country: string | null;
 }
 
@@ -64,6 +63,13 @@ export function SpotifyProfile() {
     );
   }
 
+  const details = [
+    profile.followers != null ? `${profile.followers.toLocaleString()} followers` : null,
+    profile.country,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+
   return (
     <div className="flex flex-col items-center p-4 space-y-4">
       {profile.imageUrl ? (
@@ -83,10 +89,7 @@ export function SpotifyProfile() {
 
       <div className="text-center">
         <h3 className="text-lg font-medium">{profile.displayName}</h3>
-        <p className="text-sm text-muted-foreground">
-          {profile.followers.toLocaleString()} followers
-          {profile.country ? ` · ${profile.country}` : ""}
-        </p>
+        {details && <p className="text-sm text-muted-foreground">{details}</p>}
       </div>
 
       {profile.profileUrl && (

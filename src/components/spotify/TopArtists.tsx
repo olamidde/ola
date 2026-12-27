@@ -9,8 +9,8 @@ interface Artist {
   name: string;
   genres: string[];
   imageUrl: string | null;
-  artistUrl: string;
-  followers: number;
+  artistUrl: string | null;
+  followers: number | null;
 }
 
 export function TopArtists() {
@@ -102,7 +102,7 @@ export function TopArtists() {
         {artists.map((artist, index) => (
           <li key={index}>
             <a
-              href={artist.artistUrl}
+              href={artist.artistUrl ?? undefined}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-3 p-2 rounded-lg hover:bg-muted/50 transition-colors group"
@@ -128,9 +128,11 @@ export function TopArtists() {
 
               <div className="flex-1 min-w-0">
                 <p className="font-medium text-sm truncate">{artist.name}</p>
-                <p className="text-xs text-muted-foreground truncate">
-                  {artist.genres.slice(0, 3).join(", ") || "No genres listed"}
-                </p>
+                {artist.genres?.length > 0 && (
+                  <p className="text-xs text-muted-foreground truncate">
+                    {artist.genres.slice(0, 3).join(", ")}
+                  </p>
+                )}
               </div>
 
               <ExternalLink className="h-3 w-3 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0" />
