@@ -22,7 +22,7 @@ export const experiences: Experience[] = [
     location: "nyc",
     period: "2026 - present",
     description:
-      "building ai-powered products from the ground up with autonomous systems and applied ml.",
+      "building delightful ai coding products.",
     technologies: [
       { name: "typescript", iconType: "code" },
       { name: "python", iconType: "code" },
@@ -35,7 +35,7 @@ export const experiences: Experience[] = [
     location: "nyc",
     period: "2025 - present",
     description:
-      "working on the agentic outer loop.",
+      "working on agentic outer loop.",
     technologies: [
       { name: "typescript", iconType: "code" },
       { name: "python", iconType: "code" },
@@ -48,7 +48,7 @@ export const experiences: Experience[] = [
     location: "nyc",
     period: "2025 - 2026",
     description:
-      "built platform infrastructure for git workflows and stacked diffs.",
+      "built git workflow platform infrastructure.",
     technologies: [
       { name: "typescript", iconType: "code" },
       { name: "python", iconType: "code" },
@@ -60,7 +60,7 @@ export const experiences: Experience[] = [
     location: "nyc",
     period: "2024",
     description:
-      "did product work across the desktop and mobile apps.",
+      "desktop and mobile product work.",
     technologies: [
       { name: "typescript", iconType: "code" },
       { name: "react", iconType: "code" },
@@ -74,7 +74,7 @@ export const experiences: Experience[] = [
     location: "nyc",
     period: "2024",
     description:
-      "contributed to ml model serving infrastructure for sql server, helping cut inference latency by 15%.",
+      "cut sql inference latency 15%.",
     technologies: [
       { name: "python", iconType: "code" },
       { name: "azure", iconType: "server" },
@@ -88,7 +88,7 @@ export const experiences: Experience[] = [
     location: "seattle",
     period: "2023",
     description:
-      "automated the cleanup of 56,000 stale sharepoint online database records with python and azure functions.",
+      "automated sharepoint database cleanup.",
     technologies: [
       { name: "python", iconType: "code" },
       { name: "azure", iconType: "server" },
@@ -103,7 +103,7 @@ export const experiences: Experience[] = [
     location: "austin",
     period: "2022-2023",
     description:
-      "developed a path planning algorithm for boston dynamics' spot robot and co-authored a paper on the results.",
+      "path planning for spot robot.",
     technologies: [
       { name: "python", iconType: "code" },
       { name: "ros", iconType: "code" },
@@ -117,7 +117,7 @@ export const experiences: Experience[] = [
     location: "san francisco",
     period: "2022",
     description:
-      "built an mvp react app that teaches underprivileged groups personalized career skills.",
+      "built career skills learning app.",
     technologies: [
       { name: "react", iconType: "code" },
       { name: "javascript", iconType: "code" },
