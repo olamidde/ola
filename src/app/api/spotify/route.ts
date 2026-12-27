@@ -1,12 +1,19 @@
 import { NextRequest, NextResponse } from 'next/server';
 import {
+  getAccessToken,
   getNowPlaying,
   getRecentlyPlayed,
   getTopTracks,
   getTopArtists,
   getUserProfile,
   isSpotifyConfigured,
+  missingSpotifyEnvVars,
+  toTrackSummary,
 } from '@/lib/spotify';
+
+const TIME_RANGES = new Set(['short_term', 'medium_term', 'long_term']);
+
+let warnedMissingEnv = false;
 
 // Well-formed empty payloads returned when Spotify credentials are not set, so
 // the music page shows clean empty states instead of failing with a 500.
@@ -19,10 +26,9 @@ function emptyResponseForType(type: string) {
     case 'profile':
       return {
         displayName: null,
-        email: null,
         imageUrl: null,
         profileUrl: null,
-        followers: 0,
+        followers: null,
         country: null,
         configured: false,
       };
@@ -41,6 +47,21 @@ function emptyResponseForType(type: string) {
   }
 }
 
+// Let the CDN reuse successful responses so visitors don't each spend quota.
+function cachedJson(body: unknown, seconds: number) {
+  return NextResponse.json(body, {
+    headers: { 'Cache-Control': `public, s-maxage=${seconds}, stale-while-revalidate=${seconds}` },
+  });
+}
+
+function topParams(searchParams: URLSearchParams) {
+  const requestedRange = searchParams.get('time_range') ?? 'medium_term';
+  const timeRange = TIME_RANGES.has(requestedRange) ? requestedRange : 'medium_term';
+  const requestedLimit = Math.trunc(Number(searchParams.get('limit') ?? 10));
+  const limit = requestedLimit >= 1 ? Math.min(requestedLimit, 50) : 10;
+  return { timeRange, limit };
+}
+
 // GET /api/spotify?type=now-playing | top-tracks | top-artists | profile
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
@@ -51,6 +72,10 @@ export async function GET(request: NextRequest) {
   // SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET and SPOTIFY_REFRESH_TOKEN env vars
   // are set.
   if (!isSpotifyConfigured) {
+    if (!warnedMissingEnv) {
+      warnedMissingEnv = true;
+      console.warn(`Spotify is not configured. Missing: ${missingSpotifyEnvVars.join(', ')}`);
+    }
     return NextResponse.json(emptyResponseForType(type));
   }
 
@@ -58,111 +83,88 @@ export async function GET(request: NextRequest) {
     switch (type) {
       // ── Currently playing / recently played ────────────────────────
       case 'now-playing': {
-        const nowPlaying = await getNowPlaying();
+        // Surface credential failures once instead of retrying for each lookup.
+        await getAccessToken();
+        const nowPlaying = await getNowPlaying().catch((error) => {
+          console.error('Error fetching Spotify now playing:', error);
+          return null;
+        });
 
-        if (nowPlaying.isPlaying) {
-          return NextResponse.json({
-            isPlaying: true,
-            title: nowPlaying.title,
-            artist: nowPlaying.artist,
-            album: nowPlaying.album,
-            albumImageUrl: nowPlaying.albumImageUrl,
-            songUrl: nowPlaying.songUrl,
-            recentlyPlayed: false,
-          });
+        if (nowPlaying?.isPlaying) {
+          return cachedJson({ ...nowPlaying, recentlyPlayed: false }, 15);
         }
 
         // Fall back to recently played
-        try {
-          const recent = await getRecentlyPlayed(1);
-          if (recent.items?.length > 0) {
-            const track = recent.items[0].track;
-            return NextResponse.json({
-              isPlaying: false,
-              title: track.name,
-              artist: track.artists.map((a: { name: string }) => a.name).join(', '),
-              album: track.album.name,
-              albumImageUrl: track.album.images?.[0]?.url ?? null,
-              songUrl: track.external_urls.spotify,
-              recentlyPlayed: true,
-            });
-          }
-        } catch {
-          // If recently-played also fails, return empty
+        const recent = await getRecentlyPlayed(1).catch((error) => {
+          if (!nowPlaying) throw error;
+          console.error('Error fetching Spotify recently played:', error);
+          return null;
+        });
+        const track = recent?.items?.find((item) => item.track)?.track;
+        if (track) {
+          return cachedJson(
+            { isPlaying: false, ...toTrackSummary(track), recentlyPlayed: true },
+            15
+          );
         }
 
-        return NextResponse.json({
-          isPlaying: false,
-          title: null,
-          artist: null,
-          album: null,
-          albumImageUrl: null,
-          songUrl: null,
-          recentlyPlayed: false,
-        });
+        if (nowPlaying) {
+          return cachedJson({ ...nowPlaying, recentlyPlayed: false }, 15);
+        }
+
+        return cachedJson(
+          {
+            isPlaying: false,
+            title: null,
+            artist: null,
+            album: null,
+            albumImageUrl: null,
+            songUrl: null,
+            recentlyPlayed: false,
+          },
+          15
+        );
       }
 
       // ── Top tracks ─────────────────────────────────────────────────
       case 'top-tracks': {
-        const timeRange = searchParams.get('time_range') ?? 'medium_term';
-        const limit = searchParams.get('limit') ?? '10';
-        const data = await getTopTracks(timeRange, Number(limit));
+        const { timeRange, limit } = topParams(searchParams);
+        const data = await getTopTracks(timeRange, limit);
+        const tracks = (data.items ?? []).map(toTrackSummary);
 
-        const tracks = data.items.map(
-          (track: {
-            name: string;
-            artists: { name: string }[];
-            album: { name: string; images: { url: string }[] };
-            external_urls: { spotify: string };
-          }) => ({
-            title: track.name,
-            artist: track.artists.map((a) => a.name).join(', '),
-            album: track.album.name,
-            albumImageUrl: track.album.images?.[0]?.url ?? null,
-            songUrl: track.external_urls.spotify,
-          })
-        );
-
-        return NextResponse.json({ tracks });
+        return cachedJson({ tracks }, 600);
       }
 
       // ── Top artists ────────────────────────────────────────────────
       case 'top-artists': {
-        const timeRange = searchParams.get('time_range') ?? 'medium_term';
-        const limit = searchParams.get('limit') ?? '10';
-        const data = await getTopArtists(timeRange, Number(limit));
+        const { timeRange, limit } = topParams(searchParams);
+        const data = await getTopArtists(timeRange, limit);
 
-        const artists = data.items.map(
-          (artist: {
-            name: string;
-            genres: string[];
-            images: { url: string }[];
-            external_urls: { spotify: string };
-            followers: { total: number };
-          }) => ({
-            name: artist.name,
-            genres: artist.genres,
-            imageUrl: artist.images?.[0]?.url ?? null,
-            artistUrl: artist.external_urls.spotify,
-            followers: artist.followers.total,
-          })
-        );
+        const artists = (data.items ?? []).map((artist) => ({
+          name: artist.name,
+          genres: artist.genres ?? [],
+          imageUrl: artist.images?.[0]?.url ?? null,
+          artistUrl: artist.external_urls?.spotify ?? null,
+          followers: artist.followers?.total ?? null,
+        }));
 
-        return NextResponse.json({ artists });
+        return cachedJson({ artists }, 600);
       }
 
       // ── User profile ───────────────────────────────────────────────
       case 'profile': {
         const profile = await getUserProfile();
 
-        return NextResponse.json({
-          displayName: profile.display_name,
-          email: profile.email,
-          imageUrl: profile.images?.[0]?.url ?? null,
-          profileUrl: profile.external_urls?.spotify ?? null,
-          followers: profile.followers?.total ?? 0,
-          country: profile.country,
-        });
+        return cachedJson(
+          {
+            displayName: profile.display_name || profile.id || null,
+            imageUrl: profile.images?.[0]?.url ?? null,
+            profileUrl: profile.external_urls?.spotify ?? null,
+            followers: profile.followers?.total ?? null,
+            country: profile.country ?? null,
+          },
+          3600
+        );
       }
 
       default:

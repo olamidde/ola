@@ -8,9 +8,9 @@ import { Skeleton } from "@/components/ui/skeleton";
 interface Track {
   title: string;
   artist: string;
-  album: string;
+  album: string | null;
   albumImageUrl: string | null;
-  songUrl: string;
+  songUrl: string | null;
 }
 
 export function TopTracks() {
@@ -102,7 +102,7 @@ export function TopTracks() {
         {tracks.map((track, index) => (
           <li key={index}>
             <a
-              href={track.songUrl}
+              href={track.songUrl ?? undefined}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-3 p-2 rounded-lg hover:bg-muted/50 transition-colors group"
@@ -115,7 +115,7 @@ export function TopTracks() {
                 <div className="relative h-10 w-10 rounded-md overflow-hidden flex-shrink-0">
                   <Image
                     src={track.albumImageUrl}
-                    alt={track.album}
+                    alt={track.album ?? "Album cover"}
                     fill
                     className="object-cover"
                   />
