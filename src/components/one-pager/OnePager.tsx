@@ -1,9 +1,20 @@
 import Link from "next/link";
-import { ArrowUpRight, Mail } from "lucide-react";
+import {
+  ArrowUpRight,
+  Headphones,
+  Link2,
+  Mail,
+  PenLine,
+  type LucideIcon,
+} from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { CompanyLogo } from "@/components/ui/company-logo";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
-import { experiences } from "@/content/experience";
+import { writingPosts } from "@/content/writing";
+import { links } from "@/content/links";
+import { ExperienceList } from "./ExperienceList";
+import { MusicPreview } from "./MusicPreview";
+import { ScrollReveal } from "./ScrollReveal";
+import { SectionNav } from "./SectionNav";
 
 function XIcon({ className }: { className?: string }) {
   return (
@@ -30,10 +41,53 @@ const socials = [
   { label: "x", href: "https://x.com/olaogn", Icon: XIcon },
 ];
 
-const elsewhere = [
-  { label: "writing", description: "thoughts, reflections, and essays", href: "/writing" },
-  { label: "music", description: "what i'm listening to and making", href: "/music" },
-  { label: "links", description: "papers, books, and things i love", href: "/links" },
+const latestPost = writingPosts[0];
+const featuredLink = links[0];
+
+const elsewhere: {
+  label: string;
+  href: string;
+  Icon: LucideIcon;
+  preview: React.ReactNode;
+}[] = [
+  {
+    label: "writing",
+    href: "/writing",
+    Icon: PenLine,
+    preview: latestPost ? (
+      <span className="block truncate text-sm text-muted-foreground">
+        <span className="text-foreground/85">{latestPost.title.toLowerCase()}</span>
+        {" · "}
+        {latestPost.date.toLowerCase()}
+      </span>
+    ) : (
+      <span className="block text-sm text-muted-foreground">
+        thoughts, reflections, and essays
+      </span>
+    ),
+  },
+  {
+    label: "music",
+    href: "/music",
+    Icon: Headphones,
+    preview: <MusicPreview fallback="what i'm listening to and making" />,
+  },
+  {
+    label: "links",
+    href: "/links",
+    Icon: Link2,
+    preview: featuredLink ? (
+      <span className="block truncate text-sm text-muted-foreground">
+        <span className="text-foreground/85">{links.length} saved</span>
+        {" · "}
+        {featuredLink.title.toLowerCase()}
+      </span>
+    ) : (
+      <span className="block text-sm text-muted-foreground">
+        papers, books, and things i love
+      </span>
+    ),
+  },
 ];
 
 function SocialLinks({ className }: { className?: string }) {
@@ -65,7 +119,7 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
 
 export function OnePager() {
   return (
-    <div className="relative min-h-screen">
+    <div data-one-pager className="relative min-h-screen">
       <div
         aria-hidden
         className="pointer-events-none fixed inset-0 -z-10"
@@ -96,58 +150,41 @@ export function OnePager() {
           </div>
         </header>
 
+        <SectionNav />
+
         {/* Experience */}
-        <section className="reveal mt-16" style={{ animationDelay: "0.12s" }}>
+        <ScrollReveal id="experience" className="mt-12">
           <SectionLabel>experience</SectionLabel>
-          <ol className="space-y-1">
-            {experiences.map((experience) => (
-              <li key={`${experience.company}-${experience.period}`}>
-                <div className="group -mx-3 rounded-xl px-3 py-3 transition-colors hover:bg-muted/40">
-                  <div className="flex items-center justify-between gap-4">
-                    <div className="flex min-w-0 items-center gap-2.5">
-                      <CompanyLogo company={experience.company} />
-                      <h3 className="truncate font-medium text-foreground">
-                        {experience.company}
-                      </h3>
-                    </div>
-                    <span className="shrink-0 font-mono text-xs tabular-nums text-muted-foreground">
-                      {experience.period}
-                    </span>
-                  </div>
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    {experience.role} · {experience.location}
-                  </p>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    {experience.description}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </section>
+          <ExperienceList />
+        </ScrollReveal>
 
         {/* Elsewhere */}
-        <section className="reveal mt-16" style={{ animationDelay: "0.2s" }}>
+        <ScrollReveal id="elsewhere" className="mt-16">
           <SectionLabel>elsewhere</SectionLabel>
-          <div className="grid gap-2">
-            {elsewhere.map(({ label, description, href }) => (
+          <div className="grid grid-cols-1 gap-2">
+            {elsewhere.map(({ label, preview, href, Icon }) => (
               <Link
                 key={href}
                 href={href}
-                className="group flex items-center justify-between rounded-xl border border-border/60 px-4 py-3 transition-colors hover:border-border hover:bg-muted/40"
+                className="group flex items-center justify-between gap-4 rounded-xl border border-border/60 px-4 py-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground/25 hover:bg-muted/40 active:translate-y-0 motion-reduce:transition-none"
               >
-                <div>
-                  <p className="font-medium text-foreground">{label}</p>
-                  <p className="text-sm text-muted-foreground">{description}</p>
+                <div className="flex min-w-0 items-center gap-3.5">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border/60 bg-muted/40 text-muted-foreground transition-colors group-hover:text-foreground">
+                    <Icon className="h-4 w-4" aria-hidden />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="font-medium text-foreground">{label}</p>
+                    {preview}
+                  </div>
                 </div>
-                <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground" />
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground" />
               </Link>
             ))}
           </div>
-        </section>
+        </ScrollReveal>
 
         {/* Contact */}
-        <section className="reveal mt-16" style={{ animationDelay: "0.28s" }}>
+        <ScrollReveal id="contact" className="mt-16">
           <SectionLabel>get in touch</SectionLabel>
           <p className="max-w-prose text-base leading-relaxed text-foreground/90">
             The best way to reach me is email. I&apos;m always happy to chat about
@@ -163,7 +200,7 @@ export function OnePager() {
             </a>
             <SocialLinks className="flex items-center gap-2" />
           </div>
-        </section>
+        </ScrollReveal>
 
         <footer className="mt-20 border-t border-border/60 pt-6">
           <p className="text-sm text-muted-foreground">

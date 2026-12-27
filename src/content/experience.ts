@@ -22,7 +22,7 @@ export const experiences: Experience[] = [
     location: "nyc",
     period: "2026 - present",
     description:
-      "building ai-powered products from the ground up, exploring how autonomous systems and applied ml can push the boundaries of what software can do.",
+      "building ai-powered products from the ground up with autonomous systems and applied ml.",
     technologies: [
       { name: "typescript", iconType: "code" },
       { name: "python", iconType: "code" },
@@ -35,7 +35,7 @@ export const experiences: Experience[] = [
     location: "nyc",
     period: "2025 - present",
     description:
-      "building ai-powered developer tools that transform how engineers write code. working on advanced code intelligence, context-aware completions, and next-generation ide features using latest llm research.",
+      "building ai-powered developer tools for code intelligence and context-aware completions.",
     technologies: [
       { name: "typescript", iconType: "code" },
       { name: "python", iconType: "code" },
@@ -48,7 +48,7 @@ export const experiences: Experience[] = [
     location: "nyc",
     period: "2025 - present",
     description:
-      "built modern git workflow tooling for stacked diffs and pr management. contributed to product and infrastructure before acquisition, now integrating graphite's workflow innovations into cursor's ai-powered development environment.",
+      "built git workflow tooling for stacked diffs and pr management, now integrating it into cursor.",
     technologies: [
       { name: "typescript", iconType: "code" },
       { name: "python", iconType: "code" },
@@ -60,7 +60,7 @@ export const experiences: Experience[] = [
     location: "nyc",
     period: "2024",
     description:
-      "implemented tab bar renaming feature and led design of agent debug menu system for desktop app.",
+      "led design and implementation of the desktop app's agent debug menu system for faster issue diagnosis.",
     technologies: [
       { name: "typescript", iconType: "code" },
       { name: "react", iconType: "code" },
@@ -74,7 +74,7 @@ export const experiences: Experience[] = [
     location: "nyc",
     period: "2024",
     description:
-      "contributed to ml model serving infrastructure for sql server's query processing system.",
+      "contributed to ml model serving infrastructure for sql server, helping cut inference latency by 15%.",
     technologies: [
       { name: "python", iconType: "code" },
       { name: "azure", iconType: "server" },
@@ -88,7 +88,7 @@ export const experiences: Experience[] = [
     location: "seattle",
     period: "2023",
     description:
-      "engineered python and azure functions automation to clean up stale sharepoint online database records.",
+      "automated the cleanup of 56,000 stale sharepoint online database records with python and azure functions.",
     technologies: [
       { name: "python", iconType: "code" },
       { name: "azure", iconType: "server" },
@@ -103,7 +103,7 @@ export const experiences: Experience[] = [
     location: "austin",
     period: "2022-2023",
     description:
-      "developed advanced path planning algorithm for boston dynamic's spot robot.",
+      "developed a path planning algorithm for boston dynamics' spot robot and co-authored a paper on the results.",
     technologies: [
       { name: "python", iconType: "code" },
       { name: "ros", iconType: "code" },
@@ -117,7 +117,7 @@ export const experiences: Experience[] = [
     location: "san francisco",
     period: "2022",
     description:
-      "developed an mvp react application to teach underprivileged groups career-based skills.",
+      "built an mvp react app that teaches underprivileged groups personalized career skills.",
     technologies: [
       { name: "react", iconType: "code" },
       { name: "javascript", iconType: "code" },
