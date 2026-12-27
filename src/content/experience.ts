@@ -35,7 +35,7 @@ export const experiences: Experience[] = [
     location: "nyc",
     period: "2025 - present",
     description:
-      "working on the agentic outer loop in origin's ai products.",
+      "working on the agentic outer loop.",
     technologies: [
       { name: "typescript", iconType: "code" },
       { name: "python", iconType: "code" },
