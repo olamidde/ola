@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "your name - portfolio",
+  title: "ola ogunsanya",
   description: "personal portfolio website showcasing my work and experience",
 };
 
