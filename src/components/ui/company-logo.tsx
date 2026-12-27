@@ -53,13 +53,13 @@ export function CompanyLogo({ company, className }: CompanyLogoProps) {
   }
 
   return (
-    <div className={cn("relative w-5 h-5 shrink-0", className)}>
+    <span className={cn("relative block w-5 h-5 shrink-0", className)}>
       <Image
         src={logo}
         alt={`${company} logo`}
         fill
         className="object-contain"
       />
-    </div>
+    </span>
   );
 }
