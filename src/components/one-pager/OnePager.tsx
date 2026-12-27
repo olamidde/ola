@@ -92,19 +92,7 @@ export function OnePager() {
           </div>
 
           <div className="mt-8 space-y-4 text-base leading-relaxed text-foreground/90">
-            <p>
-              Hi! I&apos;m Ola. I&apos;m a software engineer at Cursor based in nyc,
-              thinking a lot about how ai can transform the developer experience
-              and make building software feel effortless.
-            </p>
-            <p>
-              I love going from zero to one. I&apos;ve worked with great teams at
-              Microsoft and Figma straddling product and engineering, and these
-              days i&apos;m endlessly hungry to learn and get better in every area.
-            </p>
-            <p className="text-muted-foreground">
-              Outside of work, I am currently exploring creating my own music.
-            </p>
+            <p>solving coding at spacexsi</p>
           </div>
         </header>
 
