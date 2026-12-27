@@ -35,7 +35,7 @@ export const experiences: Experience[] = [
     location: "nyc",
     period: "2025 - present",
     description:
-      "building ai-powered developer tools for code intelligence and context-aware completions.",
+      "working on the agentic outer loop in origin's ai products.",
     technologies: [
       { name: "typescript", iconType: "code" },
       { name: "python", iconType: "code" },
@@ -48,7 +48,7 @@ export const experiences: Experience[] = [
     location: "nyc",
     period: "2025 - 2026",
     description:
-      "built git workflow tooling for stacked diffs and pr management, now integrating it into cursor.",
+      "built platform infrastructure for git workflows and stacked diffs.",
     technologies: [
       { name: "typescript", iconType: "code" },
       { name: "python", iconType: "code" },
@@ -60,7 +60,7 @@ export const experiences: Experience[] = [
     location: "nyc",
     period: "2024",
     description:
-      "led design and implementation of the desktop app's agent debug menu system for faster issue diagnosis.",
+      "did product work across the desktop and mobile apps.",
     technologies: [
       { name: "typescript", iconType: "code" },
       { name: "react", iconType: "code" },
