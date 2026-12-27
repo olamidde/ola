@@ -117,7 +117,7 @@ export const experiences: Experience[] = [
     location: "san francisco",
     period: "2022",
     description:
-      "built career skills learning app.",
+      "full stack work on m365 core.",
     technologies: [
       { name: "react", iconType: "code" },
       { name: "javascript", iconType: "code" },
