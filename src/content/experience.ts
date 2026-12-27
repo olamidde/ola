@@ -46,7 +46,7 @@ export const experiences: Experience[] = [
     role: "software engineer",
     company: "graphite",
     location: "nyc",
-    period: "2025 - present",
+    period: "2025 - 2026",
     description:
       "built git workflow tooling for stacked diffs and pr management, now integrating it into cursor.",
     technologies: [

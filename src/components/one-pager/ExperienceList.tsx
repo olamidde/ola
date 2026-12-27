@@ -77,7 +77,7 @@ function ExperienceRow({ experience }: { experience: Experience }) {
                   key={tech.name}
                   name={tech.name}
                   iconType={tech.iconType}
-                  className="text-muted-foreground grayscale"
+                  colored
                 />
               ))}
             </div>
