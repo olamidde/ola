@@ -11,18 +11,22 @@ interface CompanyLogoProps {
 export function CompanyLogo({ company, className }: CompanyLogoProps) {
   const companyLower = company.toLowerCase();
 
-  // SpaceX uses a wide wordmark rather than a square icon, so render it at a
-  // fixed height with auto width. dark:invert flips the black wordmark to white
-  // so it stays visible on the dark theme.
+  // Compact SpaceX X mark, drawn in the foreground color for both themes.
   if (companyLower.startsWith("spacex")) {
     return (
-      <Image
-        src="/images/spacex-logo.png"
-        alt={`${company} logo`}
-        width={110}
-        height={16}
-        className={cn("h-4 w-auto shrink-0 object-contain dark:invert", className)}
-      />
+      <span className={cn("relative block w-5 h-5 shrink-0 text-foreground", className)}>
+        <svg
+          role="img"
+          aria-label={`${company} logo`}
+          viewBox="0 5.24 14.5 14.5"
+          fill="currentColor"
+          className="h-full w-full"
+        >
+          <path d="M0 16.583C3.6 12.8 8.6 9.8 14.5 8.4C10.3 10.3 6.2 13.2 2.797 16.583Z" />
+          <path d="M2.948 10.8H.189l3.05 2.23c.45-.3.95-.62 1.42-.9Z" />
+          <path d="M6.954 13.767c-.472.321-.945.68-1.398 1.02l2.457 1.796h2.778z" />
+        </svg>
+      </span>
     );
   }
 
