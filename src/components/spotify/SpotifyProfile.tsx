@@ -1,10 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
-import { User, ExternalLink } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
+import { User } from "lucide-react";
+import { Artwork, MusicNote, MusicSkeleton, SpotifyLink } from "./MusicUi";
 
 interface ProfileData {
   displayName: string | null;
@@ -43,24 +41,10 @@ export function SpotifyProfile() {
     fetchProfile();
   }, []);
 
-  if (loading) {
-    return (
-      <div className="flex flex-col items-center space-y-4 p-4">
-        <Skeleton className="h-24 w-24 rounded-full" />
-        <Skeleton className="h-5 w-[180px]" />
-        <Skeleton className="h-4 w-[120px]" />
-      </div>
-    );
-  }
+  if (loading) return <MusicSkeleton round />;
 
   if (error || !profile || !profile.displayName) {
-    return (
-      <div className="flex flex-col items-center justify-center p-4 text-center">
-        <User className="h-16 w-16 text-muted-foreground mb-4" />
-        <p className="text-lg font-medium">No profile to show yet</p>
-        <p className="text-sm text-muted-foreground">Check back later</p>
-      </div>
-    );
+    return <MusicNote title="no profile to show yet" detail="check back later" />;
   }
 
   const details = [
@@ -71,41 +55,26 @@ export function SpotifyProfile() {
     .join(" · ");
 
   return (
-    <div className="flex flex-col items-center p-4 space-y-4">
-      {profile.imageUrl ? (
-        <div className="relative h-24 w-24 rounded-full overflow-hidden">
-          <Image
-            src={profile.imageUrl}
-            alt={profile.displayName || "Profile"}
-            fill
-            className="object-cover"
-          />
-        </div>
-      ) : (
-        <div className="h-24 w-24 bg-muted rounded-full flex items-center justify-center">
-          <User className="h-12 w-12 text-muted-foreground" />
-        </div>
-      )}
-
-      <div className="text-center">
-        <h3 className="text-lg font-medium">{profile.displayName}</h3>
-        {details && <p className="text-sm text-muted-foreground">{details}</p>}
-      </div>
-
-      {profile.profileUrl && (
-        <Button variant="outline" size="sm" asChild>
-          <a
-            href={profile.profileUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1"
-          >
-            View on Spotify
-            <ExternalLink className="h-3 w-3 ml-1" />
-          </a>
-        </Button>
-      )}
-    </div>
+    <SpotifyLink
+      href={profile.profileUrl}
+      label={details ? "view on spotify" : ""}
+      className="gap-3.5 border border-border/60 px-4 py-3 hover:border-foreground/25"
+    >
+      <Artwork
+        src={profile.imageUrl}
+        alt={profile.displayName || "Profile"}
+        size={36}
+        round
+        Fallback={User}
+      />
+      <span className="min-w-0 flex-1">
+        <span className="block truncate font-medium text-foreground">{profile.displayName}</span>
+        {(details || profile.profileUrl) && (
+          <span className="block truncate text-sm text-muted-foreground">
+            {details || "view on spotify"}
+          </span>
+        )}
+      </span>
+    </SpotifyLink>
   );
 }
-
