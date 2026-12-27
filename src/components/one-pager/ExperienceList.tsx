@@ -3,7 +3,6 @@
 import { useId, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { CompanyLogo } from "@/components/ui/company-logo";
-import { TechBadge } from "@/components/ui/tech-badge";
 import { experiences, type Experience } from "@/content/experience";
 import { cn } from "@/lib/utils";
 
@@ -71,16 +70,6 @@ function ExperienceRow({ experience }: { experience: Experience }) {
             <p className="text-sm leading-relaxed text-foreground/85">
               {experience.description}
             </p>
-            <div className="mt-3 flex flex-wrap gap-1.5">
-              {experience.technologies.map((tech) => (
-                <TechBadge
-                  key={tech.name}
-                  name={tech.name}
-                  iconType={tech.iconType}
-                  colored
-                />
-              ))}
-            </div>
           </div>
         </div>
       </div>
