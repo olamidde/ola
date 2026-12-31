@@ -139,7 +139,7 @@ export function OnePager() {
               </h1>
               <p className="text-sm text-muted-foreground sm:text-base">
                 software engineer{" "}
-                <span className="text-foreground/70">@ cursor</span> · nyc
+                <span className="text-foreground/70">@ spacexsi</span> · nyc
               </p>
             </div>
             <ThemeToggle />
